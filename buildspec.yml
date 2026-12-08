@@ -1,0 +1,28 @@
+
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing required dependencies"
+      - echo "Static HTML application does not require npm"
+
+  pre_build:
+    commands:
+      - echo "Starting application build"
+
+  build:
+    commands:
+      - echo "Building the application"
+      - mkdir -p dist
+      - cp index.html dist/
+      - cp style.css dist/
+
+  post_build:
+    commands:
+      - echo "Build completed successfully"
+
+artifacts:
+  base-directory: dist
+  files:
+    - '**/*'
